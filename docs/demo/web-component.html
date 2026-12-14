@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bimble-renderer: a running example</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; }
+  .wrap { position: relative; height: 100%; }
+  bimble-renderer { height: 100%; }
+  #tip { position: absolute; left: 0; top: 0; margin: 10px 0 0 10px; padding: 4px 8px; border-radius: 4px;
+         background: #1a1a1c; color: #fff; pointer-events: none; white-space: nowrap; }
+  #status { position: absolute; left: 10px; bottom: 8px; color: #555; }
+</style>
+
+<div class="wrap">
+  <bimble-renderer src="frame.bimbleview" label="A concrete frame in 3D"></bimble-renderer>
+  <div id="tip" hidden></div>
+  <div id="status">Loading…</div>
+</div>
+
+<!-- In a project with a bundler: import "bimble-renderer"; -->
+<script type="module" src="bimble-renderer.js"></script>
+<script type="module">
+  const viewer = document.querySelector("bimble-renderer");
+  const tip = document.querySelector("#tip");
+  const status = document.querySelector("#status");
+  let shown = null;
+
+  viewer.addEventListener("load", (e) => {
+    status.textContent = `${e.detail.elements} elements. Drag to turn, click an element.`;
+  });
+  viewer.addEventListener("error", (e) => { status.textContent = e.detail.message; });
+
+  viewer.addEventListener("pick", (e) => {
+    shown = e.detail.globalId;
+    const el = e.detail.element;
+    tip.textContent = el ? `${el.ifcClass} · ${el.name || "no name"} · ${el.storey || "no storey"}` : "";
+    place();
+  });
+  viewer.addEventListener("camera-change", place);
+
+  function place() {
+    const at = shown && viewer.project(shown);
+    tip.hidden = !at?.visible;
+    if (at) tip.style.transform = `translate(${at.x}px, ${at.y}px)`;
+  }
+</script>
+</html>
