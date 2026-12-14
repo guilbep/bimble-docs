@@ -26,6 +26,7 @@ nav = [
     { "History: versions and variants" = "manual/history.md" },
     { "Standards and styles" = "manual/styles.md" },
     { "In a browser" = "manual/browser.md" },
+    { "In your own web page" = "manual/web-component.md" },
     { "Questions" = "manual/faq.md" },
   ] },
   { "Reference" = [

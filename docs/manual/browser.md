@@ -6,6 +6,8 @@ Bimble also runs in a web page, with nothing to install:
 It is the same program as the desktop version, compiled to WebAssembly. **The files you open stay
 on your computer**: the page reads them in the browser and uploads nothing.
 
+To show a model in a page of your own site, see [In your own web page](web-component.md).
+
 ## Use it
 
 - Open a file with **Open…**, or drop it on the page. A `.bimbleview` file

@@ -18,7 +18,9 @@ With Bimble you can:
   element;
 - **share a model for viewing** as a small `.bimbleview` file that opens in seconds, also in a
   browser;
-- do all of it **in a browser**, with nothing to install. The files you open stay on your computer.
+- do all of it **in a browser**, with nothing to install. The files you open stay on your computer;
+- **show a model in your own web page** with the `bimble-renderer` web component, and react to a
+  click on an element.
 
 ![The demo frame in Bimble, here in a browser](images/viewer.png)
 
@@ -32,6 +34,7 @@ With Bimble you can:
 - [Install](manual/install.md) Bimble, or open it [in your browser](manual/browser.md).
 - [First steps](manual/first-steps.md): open a model and move around it.
 - [Storey plans](manual/plans.md): from a model to a printed plan.
+- [In your own web page](manual/web-component.md): the `bimble-renderer` component, from npm.
 - [Command line](reference/cli.md): every command, for scripts and batch work.
 
 ## Links
