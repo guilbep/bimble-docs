@@ -12,10 +12,10 @@ gzipped.
 
 Drag to turn the model. Click an element: the label is the page's own code, fed by the `pick` event.
 
-<iframe src="../../demo/web-component.html" title="bimble-renderer: a running example" loading="lazy"
+<iframe src="../demo/web-component.html" title="bimble-renderer: a running example" loading="lazy"
   style="width: 100%; height: 420px; border: 1px solid #8884; border-radius: 4px;"></iframe>
 
-The example is one HTML file of 50 lines: [open it alone](../../demo/web-component.html), and read
+The example is one HTML file of 50 lines: [open it alone](../demo/web-component.html), and read
 [its source](https://github.com/guilbep/bimble-docs/blob/main/docs/demo/web-component.html). The model is
 the demo concrete frame, 72 elements, in a `.bimbleview` file of 3,439 bytes.
 
